@@ -16,7 +16,7 @@ const express = require("express");
 const cors = require("cors");
 const db = require("./db");
 const { MAILBOXES } = require("./mailboxes");
-const { pollAllMailboxes } = require("./services/mailPoller");
+const { startMailSync } = require("./services/mailPoller");
 const { processEmail } = require("./services/n8nProcessor");
 
 const app = express();
@@ -173,8 +173,26 @@ app.post("/api/email/:id/notify-n8n", async (req, res) => {
 
   try {
     const data = await processEmail(email.id, { force });
-    console.log(`[n8n] response for email ${email.id}:`);
-    console.dir(data, { depth: null, colors: true });
+
+    // ===== NEW LOGGING (replaces the old console.log + console.dir) =====
+    const first = Array.isArray(data) ? data[0] : data;
+
+    console.log(`\n===== [n8n] response for email ${email.id} =====`);
+    console.log("type:", typeof data, Array.isArray(data) ? "(array)" : "");
+    console.log("top-level keys:", Object.keys(first || {}));
+    console.log("has shipment/parties/invoice:", {
+      shipment: !!first?.shipment,
+      parties: !!first?.parties,
+      invoice: !!first?.invoice,
+    });
+    console.log(JSON.stringify(data, null, 2));
+    console.log("===== end n8n response =====\n");
+
+    require("fs").writeFileSync(
+      `n8n-response-${email.id}.json`,
+      typeof data === "string" ? data : JSON.stringify(data, null, 2),
+    );
+    // ===== END NEW LOGGING =====
 
     res.json({ n8n_response: data, cached: false });
   } catch (err) {
@@ -226,6 +244,5 @@ app.post("/api/email/:id/dismiss", (req, res) => {
 const PORT = process.env.PORT || 4000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
-  pollAllMailboxes();
-  setInterval(pollAllMailboxes, 15_000);
+  startMailSync();
 });
