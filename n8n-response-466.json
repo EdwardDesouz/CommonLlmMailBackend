@@ -1,0 +1,382 @@
+{
+  "shipment": {
+    "mawb": "618-59424702/SIN",
+    "hawb": "MISSING / NOT CONFIRMED",
+    "reference_no": "HSN-750589-081,152,822",
+    "import_export": "Import",
+    "permit_type": "MISSING / NOT CONFIRMED",
+    "requestor": "MISSING / NOT CONFIRMED",
+    "total_qty": "13277",
+    "gross_weight": "97.4 KGS",
+    "flight_number": "SQ619",
+    "departure_date": "13.DEC.2026"
+  },
+  "parties": {
+    "exporter": "HOEI DENKI CO. LTD. 2-6-60, NIITAKA, YODOGAWA-KU, OSAKA 532-0033 JAPAN TEL: 06-6394-1114",
+    "importer": "HES ELECTRONICS PTE LTD. NO.1, TAMPINES NORTH DR 1, #08-61, T-SPACE SINGAPORE 528559 TEL: 65-6285-3238",
+    "consignee": "HES ELECTRONICS PTE LTD. NO.1, TAMPINES NORTH DR 1, #08-61, T-SPACE SINGAPORE 528559 TEL: 65-6285-3238",
+    "declarant": "MISSING / NOT CONFIRMED"
+  },
+  "invoice": {
+    "invoice_no": "HSN-750589-081,152,822",
+    "invoice_date": "DEC.11.2026",
+    "currency": "MIXED (JPY & USD)",
+    "invoice_value": "MISSING / NOT CONFIRMED",
+    "incoterm": "F.O.B JAPAN",
+    "freight": "FREIGHT COLLECT",
+    "insurance": "XXX",
+    "invoice_documents": [
+      {
+        "invoice_no": "HSN-750589-081",
+        "invoice_date": "DEC.11.2026",
+        "currency": "JPY",
+        "invoice_value": "2096624.00",
+        "evidence": {
+          "filename": "commercial_invoice.pdf",
+          "location": "invoice subtotal for 0081",
+          "source_label": "0081 SUB TOTAL",
+          "raw_value": "2,096,624.00"
+        }
+      },
+      {
+        "invoice_no": "HSN-750589-0822",
+        "invoice_date": "DEC.11.2026",
+        "currency": "JPY",
+        "invoice_value": "188200.00",
+        "evidence": {
+          "filename": "commercial_invoice.pdf",
+          "location": "invoice subtotal for 0822",
+          "source_label": "0822 SUB TOTAL",
+          "raw_value": "188,200.00"
+        }
+      },
+      {
+        "invoice_no": "HSN-750589-0152",
+        "invoice_date": "DEC.11.2026",
+        "currency": "USD",
+        "invoice_value": "5165.00",
+        "evidence": {
+          "filename": "commercial_invoice.pdf",
+          "location": "invoice subtotal for 0152",
+          "source_label": "0152 SUB TOTAL",
+          "raw_value": "5,165.00"
+        }
+      }
+    ],
+    "consolidation_status": "not_possible"
+  },
+  "items": [
+    {
+      "item_no": 1,
+      "description": "PILOT LIGHT",
+      "part_number": "LB6GL-M1T64R",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 60,
+      "uom": "PCS",
+      "unit_value": 0,
+      "total_value": 0,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 2,
+      "description": "PUSH BUTTON SWITCH",
+      "part_number": "CW4L-M1E10Q4PW",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 125,
+      "uom": "PCS",
+      "unit_value": 0,
+      "total_value": 0,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 3,
+      "description": "LIGHT",
+      "part_number": "AP2M122G",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 268,
+      "uom": "PCS",
+      "unit_value": 693,
+      "total_value": 0,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 4,
+      "description": "LIGHT",
+      "part_number": "AP2M122PW",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 268,
+      "uom": "PCS",
+      "unit_value": 693,
+      "total_value": 0,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 5,
+      "description": "LIGHT",
+      "part_number": "AP2M122A",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 268,
+      "uom": "PCS",
+      "unit_value": 693,
+      "total_value": 0,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 6,
+      "description": "INDICATOR",
+      "part_number": "AP2M122-Y",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 10,
+      "uom": "PCS",
+      "unit_value": 693,
+      "total_value": 0,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 7,
+      "description": "SWITCH COVER",
+      "part_number": "HW9Z-KG3",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 51,
+      "uom": "PCS",
+      "unit_value": 885,
+      "total_value": 0,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 8,
+      "description": "TERMINAL BLOCK",
+      "part_number": "BNJ62B",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 10,
+      "uom": "PCS",
+      "unit_value": 175,
+      "total_value": 0,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 9,
+      "description": "LIGHT",
+      "part_number": "AP8M122G",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 250,
+      "uom": "PCS",
+      "unit_value": 503,
+      "total_value": 0,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 10,
+      "description": "SWITCH",
+      "part_number": "LW1B-M1C6G",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 60,
+      "uom": "PCS",
+      "unit_value": 0,
+      "total_value": 0,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 11,
+      "description": "SWITCH COVER",
+      "part_number": "HW9Z-KG3",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 10,
+      "uom": "PCS",
+      "unit_value": 885,
+      "total_value": 0,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 12,
+      "description": "INDICATOR",
+      "part_number": "AP2M122-Y",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 10,
+      "uom": "PCS",
+      "unit_value": 693,
+      "total_value": 0,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 13,
+      "description": "SWITCH",
+      "part_number": "AL8QM11JW",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 10,
+      "uom": "PCS",
+      "unit_value": 670,
+      "total_value": 0,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 14,
+      "description": "SOCKET",
+      "part_number": "SR2P-05C",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "CHINA",
+      "quantity": 30,
+      "uom": "PCS",
+      "unit_value": 418,
+      "total_value": 0,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 15,
+      "description": "LIGHT",
+      "part_number": "AP8M122G",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 100,
+      "uom": "PCS",
+      "unit_value": 503,
+      "total_value": 0,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 16,
+      "description": "LIGHT",
+      "part_number": "AP6M122PW",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 171,
+      "uom": "PCS",
+      "unit_value": 693,
+      "total_value": 0,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 17,
+      "description": "PILOT LIGHT",
+      "part_number": "LB6MP-1T04A",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 438,
+      "uom": "PCS",
+      "unit_value": 0,
+      "total_value": 0,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 18,
+      "description": "LIGHT",
+      "part_number": "AP6M122PW",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 38,
+      "uom": "PCS",
+      "unit_value": 693,
+      "total_value": 0,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 19,
+      "description": "END PLATE",
+      "part_number": "BNE30W",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 100,
+      "uom": "PCS",
+      "unit_value": 29,
+      "total_value": 0,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 20,
+      "description": "VARISTOR",
+      "part_number": "ERZVEEV271",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 0,
+      "uom": "PCS",
+      "unit_value": 18.82,
+      "total_value": 0,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 21,
+      "description": "VARISTOR",
+      "part_number": "ERZVEEV271",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 0,
+      "uom": "PCS",
+      "unit_value": 18.82,
+      "total_value": 0,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 22,
+      "description": "POWER SUPPLY",
+      "part_number": "TUHS10F24",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 0,
+      "uom": "PCS",
+      "unit_value": 5.165,
+      "total_value": 0,
+      "status": "confirmed",
+      "confidence": "high"
+    }
+  ],
+  "_review": {
+    "blank_or_missing_fields": [
+      "fields.shipment.hawb",
+      "fields.shipment.permit_type",
+      "fields.shipment.requestor",
+      "fields.parties.declarant",
+      "items.hs_code (all items)"
+    ],
+    "conflicts": [],
+    "calculation_checks": [
+      {
+        "check": "Line item calculations match stated totals for all extracted items, except potential minor OCR artifact spacing in line 10 (71.700.00 vs 71,700.00)."
+      },
+      {
+        "check": "Mixed currency invoice values (JPY 2,096,624.00 + JPY 188,200.00 vs USD 5,165.00) prevent a single consolidated numeric invoice value without explicit conversion."
+      }
+    ],
+    "unresolved_classification_issues": [
+      "HS Codes are completely missing from all source documents. Product codes/model numbers are present but must not be used as HS codes per prompt instructions."
+    ],
+    "document_quality_issues": [
+      "Text extraction shows minor formatting artifacts (e.g. OCR/table parsing spacing anomalies in total amounts and dimensions)."
+    ],
+    "human_verification_required": true,
+    "note": "Extraction and consistency review only; not legal or regulatory validation."
+  }
+}

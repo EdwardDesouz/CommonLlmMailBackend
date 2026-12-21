@@ -1,0 +1,163 @@
+{
+  "shipment": {
+    "mawb": "MISSING / NOT CONFIRMED",
+    "hawb": "MISSING / NOT CONFIRMED",
+    "reference_no": "MISSING / NOT CONFIRMED",
+    "import_export": "Import",
+    "permit_type": "MISSING / NOT CONFIRMED",
+    "requestor": "MISSING / NOT CONFIRMED",
+    "total_qty": "449,655 PCS",
+    "gross_weight": "1,942.34 KGS",
+    "flight_number": "MISSING / NOT CONFIRMED",
+    "departure_date": "MISSING / NOT CONFIRMED"
+  },
+  "parties": {
+    "exporter": "UNION TOOL CO., HEAD OFFICE: 6-17-1, MINAMI-OHI, SHINAGAWA-KU, TOKYO 140-0013, JAPAN",
+    "importer": "UNION TOOL SINGAPORE PTE LTD., 140 PAYA LEBAR ROAD #08-17, AZ @ PAYA LEBAR, SINGAPORE 409015",
+    "consignee": "NNR GLOBAL LOGISTICS (S) PTE LTD, 10 CHANGI SOUTH LANE, #02-01, SINGAPORE 486162",
+    "declarant": "MISSING / NOT CONFIRMED"
+  },
+  "invoice": {
+    "invoice_no": "Multiple (261100742, 261100746, 261100747, 261200004, 261200213, 261200215, 261200276, 261200277, 261200309, F26120008, PPF351)",
+    "invoice_date": "December 10-11, 2026",
+    "currency": "US$",
+    "invoice_value": "1,993,425.00",
+    "incoterm": "FCA",
+    "freight": "COLLECT",
+    "insurance": "MISSING / NOT CONFIRMED",
+    "invoice_documents": [
+      {
+        "invoice_no": "261100742",
+        "invoice_date": "DECEMBER 11, 2026",
+        "currency": "US$",
+        "stated_value": "47,765.00",
+        "evidence": "Invoice 261100742"
+      },
+      {
+        "invoice_no": "261100746",
+        "invoice_date": "DECEMBER 10, 2026",
+        "currency": "US$",
+        "stated_value": "81,440.00",
+        "evidence": "Invoice 261100746"
+      },
+      {
+        "invoice_no": "261100747",
+        "invoice_date": "DECEMBER 11, 2026",
+        "currency": "US$",
+        "stated_value": "67,000.00",
+        "evidence": "Invoice 261100747"
+      },
+      {
+        "invoice_no": "261200004",
+        "invoice_date": "DECEMBER 11, 2026",
+        "currency": "US$",
+        "stated_value": "11,118.00",
+        "evidence": "Invoice 261200004"
+      },
+      {
+        "invoice_no": "261200213",
+        "invoice_date": "DECEMBER 10, 2026",
+        "currency": "US$",
+        "stated_value": "44,352.00",
+        "evidence": "Invoice 261200213"
+      },
+      {
+        "invoice_no": "261200215",
+        "invoice_date": "DECEMBER 11, 2026",
+        "currency": "US$",
+        "stated_value": "26,430.00",
+        "evidence": "Invoice 261200215"
+      },
+      {
+        "invoice_no": "261200276",
+        "invoice_date": "DECEMBER 11, 2026",
+        "currency": "US$",
+        "stated_value": "1,518,550.00",
+        "evidence": "Invoice 261200276"
+      },
+      {
+        "invoice_no": "261200277",
+        "invoice_date": "DECEMBER 11, 2026",
+        "currency": "US$",
+        "stated_value": "162,940.00",
+        "evidence": "Invoice 261200277"
+      },
+      {
+        "invoice_no": "261200309",
+        "invoice_date": "DECEMBER 11, 2026",
+        "currency": "US$",
+        "stated_value": "114,000.00",
+        "evidence": "Invoice 261200309"
+      },
+      {
+        "invoice_no": "F26120008",
+        "invoice_date": "DECEMBER 11, 2026",
+        "currency": "US$",
+        "stated_value": "1,790.00",
+        "evidence": "Invoice F26120008"
+      },
+      {
+        "invoice_no": "PPF351",
+        "invoice_date": "December 11, 2026",
+        "currency": "US$",
+        "stated_value": "40.00",
+        "evidence": "Invoice PPF351"
+      }
+    ],
+    "consolidation_status": "confirmed"
+  },
+  "items": [
+    {
+      "item_no": 1,
+      "description": "CARBIDE DRILLS 101 W150 MD J422BW 0.15 X 2",
+      "part_number": "101 W150 / 0000291429",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "TAIWAN",
+      "quantity": 0,
+      "uom": "PCS",
+      "unit_value": 0.6,
+      "total_value": 0,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 2,
+      "description": "CARBIDE DRILLS 101 1225 MD M939AW 0.225 X 2.5",
+      "part_number": "101 1225 / 0000285773",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 0,
+      "uom": "PCS",
+      "unit_value": 0.6,
+      "total_value": 0,
+      "status": "confirmed",
+      "confidence": "high"
+    }
+  ],
+  "_review": {
+    "blank_or_missing_fields": [
+      "mawb",
+      "hawb",
+      "reference_no",
+      "permit_type",
+      "requestor",
+      "flight_number",
+      "departure_date",
+      "declarant",
+      "insurance",
+      "hs_code for all line items"
+    ],
+    "conflicts": [],
+    "calculation_checks": [
+      "All verified invoice totals match the sum of their individual line items based on extracted fields."
+    ],
+    "unresolved_classification_issues": [
+      "All HS codes are missing from the source documents. Product codes/SKUs are present but must not be used as HS codes."
+    ],
+    "document_quality_issues": [
+      "Scanned/text converted document format with occasional OCR artifacts (e.g. broken formatting, misaligned table headers)."
+    ],
+    "human_verification_required": true,
+    "note": "Extraction and consistency review only; not legal or regulatory validation."
+  }
+}

@@ -1,16 +1,35 @@
 const axios = require("axios");
 const db = require("../db");
+const { addHsCodes } = require("./hsMatch");
+const { stopN8nRun } = require("./n8nStop");
 
-const CONCURRENCY = 1; 
+const CONCURRENCY = 1;
 
 const queue = [];
-const inFlight = new Map(); 
+const inFlight = new Map();
 let active = 0;
 
-function getFileType(filename, contentType) {
-  const ext = (filename || "").split(".").pop().toLowerCase();
-  if (ext === "pdf" || contentType?.includes("pdf")) return "pdf";
-  return "other";
+// File types the Django extractor can read
+const SUPPORTED = [
+  "pdf", "xlsx", "xlsm", "xls", "csv", "eml",
+  "png", "jpg", "jpeg", "tif", "tiff", "bmp", "gif", "webp",
+];
+const IMAGES = ["png", "jpg", "jpeg", "tif", "tiff", "bmp", "gif", "webp"];
+
+function getExt(att) {
+  const name = att.filename || "";
+  if (name.includes(".")) return name.split(".").pop().toLowerCase();
+  if (att.contentType?.includes("pdf")) return "pdf";
+  if (att.contentType === "message/rfc822") return "eml";
+  return "";
+}
+
+function shouldSend(att) {
+  const ext = getExt(att);
+  if (!SUPPORTED.includes(ext)) return false;
+  // skip small signature logos
+  if (IMAGES.includes(ext) && (att.content?.length || 0) < 30000) return false;
+  return true;
 }
 
 function toBase64(content) {
@@ -22,20 +41,25 @@ function toBase64(content) {
   return "";
 }
 
-async function run(id, { force = false } = {}) {
+async function run(id, { force = false, signal } = {}) {
   const email = db.getEmailById(id);
-  if (!email) return null; 
+  if (!email) return null;
 
-  if (email.n8n_status === "done" && !force) return email.n8n_response;
+  // if (email.n8n_status === "done" && !force) return email.n8n_response;
 
-  const pdfs = (email.attachments || []).filter(
-    (att) => getFileType(att.filename, att.contentType) === "pdf",
-  );
+  const all = email.attachments || [];
+  const files = all.filter((att) => {
+    const isTinyImage = IMAGES.includes(getExt(att)) && (att.content?.length || 0) < 30000;
+    return !isTinyImage && att.content;
+  });
 
-  if (pdfs.length === 0) {
+  console.log(`[n8n] DB has ${all.length} file(s):`, all.map((a) => a.filename).join(" | "));
+  console.log(`[n8n] SENDING ${files.length} file(s):`, files.map((a) => a.filename).join(" | "));
+
+  if (files.length === 0) {
     db.updateEmail(id, { n8n_status: "skipped", n8n_error: "NO_PDF" });
-    const err = new Error("No PDF attachments to process");
-    err.code = "NO_PDF";
+    const err = new Error("No readable attachments to process");
+    err.code = "NO_PDF"; // index.js checks this code
     throw err;
   }
 
@@ -48,28 +72,43 @@ async function run(id, { force = false } = {}) {
     subject: email.subject,
     received_date: email.received_date,
     body: email.body || "",
-    attachments: pdfs.map((att) => ({
-      filename: att.filename || "attachment.pdf",
+    attachments: files.map((att, i) => ({
+      filename: att.filename || `attachment-${i}.${getExt(att)}`,
       contentType: att.contentType,
       content_base64: toBase64(att.content),
     })),
   };
+  const sentAt = Date.now();
 
   try {
-    console.log(`[n8n] processing email ${id} "${email.subject}"`);
+    console.log(
+      `[n8n] processing email ${id} "${email.subject}" with ${files.length} file(s): ` +
+      payload.attachments.map((a) => a.filename).join(", "),
+    );
     const resp = await axios.post(process.env.N8N_WEBHOOK_URL, payload, {
       maxBodyLength: Infinity,
       maxContentLength: Infinity,
       timeout: 300000,
+      signal,
     });
+
+    // n8n data ku HS code fill pannum (Django down na original data thaan varum)
+    const data = await addHsCodes(resp.data);
+
     db.updateEmail(id, {
       n8n_status: "done",
-      n8n_response: resp.data,
+      n8n_response: data,
       n8n_error: null,
     });
     console.log(`[n8n] done for email ${id}`);
-    return resp.data;
+    return data;
   } catch (err) {
+    if (axios.isCancel(err)) {
+      stopN8nRun(sentAt);
+      db.updateEmail(id, { n8n_status: "pending", n8n_error: null });
+      console.log(`[n8n] cancelled for email ${id}`);
+      throw err;
+    }
     db.updateEmail(id, {
       n8n_status: "failed",
       n8n_error: err.response?.data || err.message,
@@ -77,7 +116,6 @@ async function run(id, { force = false } = {}) {
     throw err;
   }
 }
-
 
 function processEmail(id, opts = {}) {
   if (inFlight.has(id)) return inFlight.get(id);
@@ -100,7 +138,6 @@ function drain() {
       });
   }
 }
-
 
 function enqueue(id) {
   if (!queue.includes(id)) queue.push(id);

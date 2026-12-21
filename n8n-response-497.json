@@ -1,0 +1,277 @@
+{
+  "shipment": {
+    "mawb": "618-59424643",
+    "hawb": "NNR81485728",
+    "reference_no": "P02967506",
+    "import_export": "Import",
+    "permit_type": "MISSING / NOT CONFIRMED",
+    "requestor": "MISSING / NOT CONFIRMED",
+    "total_qty": "385,000 PCS",
+    "gross_weight": "107.1 KG",
+    "flight_number": "SQ0621",
+    "departure_date": "DEC.12,2026"
+  },
+  "parties": {
+    "exporter": "TOSHIBA ELECTRONIC DEVICES & STORAGE CORPORATION, 1, KOMUKAI-TOSHIBA-CHO, SAIWAI-KU KAWASAKI, KANAGAWA, 212-8583, JAPAN",
+    "importer": "TOSHIBA ELECTRONICS ASIA (SINGAPORE) PTE LTD, 438 ALEXANDRA ROAD #11-01/04, ALEXANDRA POINT, SINGAPORE 119958",
+    "consignee": "TOSHIBA ELECTRONICS ASIA (SINGAPORE) PTE, LTD., 438 ALEXANDRA ROAD #11-01/04, ALEXANDRA POINT, SINGAPORE 119958",
+    "declarant": "MISSING / NOT CONFIRMED"
+  },
+  "invoice": {
+    "invoice_no": "18WOK9U",
+    "invoice_date": "DEC.11,2026",
+    "currency": "USD",
+    "invoice_value": "29,139.30",
+    "incoterm": "CIP SINGAPORE",
+    "freight": "MISSING / NOT CONFIRMED",
+    "insurance": "MISSING / NOT CONFIRMED",
+    "invoice_documents": [
+      {
+        "invoice_no": "18WOK9U",
+        "invoice_date": "DEC.11,2026",
+        "currency": "USD",
+        "stated_value": "29,139.30",
+        "evidence": {
+          "filename": "source_document.txt",
+          "location": "Invoice summary section",
+          "source_label": "TOTAL",
+          "raw_value": "29,139.30"
+        }
+      }
+    ],
+    "consolidation_status": "confirmed"
+  },
+  "items": [
+    {
+      "item_no": 1,
+      "description": "INTEGRATED CIRCUIT (OTHER) MODEL: TC7USB40MU, LF(S2E",
+      "part_number": "TC7USB40MU, LF(S2E",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 0,
+      "uom": "PCS",
+      "unit_value": 0.116,
+      "total_value": 696,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 2,
+      "description": "INTEGRATED CIRCUIT (OTHER) MODEL: 74VHCT541AFT(BJ)",
+      "part_number": "74VHCT541AFT(BJ)",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 0,
+      "uom": "PCS",
+      "unit_value": 0.0681,
+      "total_value": 0,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 3,
+      "description": "INTEGRATED CIRCUIT (OTHER) MODEL: 74VHCV245FT(BJ)",
+      "part_number": "74VHCV245FT(BJ)",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 0,
+      "uom": "PCS",
+      "unit_value": 0.0957,
+      "total_value": 0,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 4,
+      "description": "INTEGRATED CIRCUIT (OTHER) MODEL: 74VHC14FT(BJ)",
+      "part_number": "74VHC14FT(BJ)",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 0,
+      "uom": "PCS",
+      "unit_value": 0.0454,
+      "total_value": 0,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 5,
+      "description": "INTEGRATED CIRCUIT (OTHER) MODEL: 74VHC238FT(BJ)",
+      "part_number": "74VHC238FT(BJ)",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 0,
+      "uom": "PCS",
+      "unit_value": 0.1538,
+      "total_value": 384.5,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 6,
+      "description": "INTEGRATED CIRCUIT (OTHER) MODEL: TC74HC4052AFT(EL)",
+      "part_number": "TC74HC4052AFT(EL)",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 0,
+      "uom": "PCS",
+      "unit_value": 0.1419,
+      "total_value": 0,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 7,
+      "description": "INTEGRATED CIRCUIT (OTHER) MODEL: TC74VHC4052AFK(E,K",
+      "part_number": "TC74VHC4052AFK(E,K",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 0,
+      "uom": "PCS",
+      "unit_value": 0.0871,
+      "total_value": 217.75,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 8,
+      "description": "INTEGRATED CIRCUIT (OTHER) MODEL: TC74VHCT574AF(EK,F",
+      "part_number": "TC74VHCT574AF(EK,F",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 0,
+      "uom": "PCS",
+      "unit_value": 0.0992,
+      "total_value": 595.2,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 9,
+      "description": "INTEGRATED CIRCUIT (OTHER) MODEL: TC7SH08FU(TE85L, JF",
+      "part_number": "TC7SH08FU(TE85L, JF",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 0,
+      "uom": "PCS",
+      "unit_value": 0.0159,
+      "total_value": 429.3,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 10,
+      "description": "INTEGRATED CIRCUIT (OTHER) MODEL: TC7SH14FU(TE85L, JF",
+      "part_number": "TC7SH14FU(TE85L, JF",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 0,
+      "uom": "PCS",
+      "unit_value": 0.0161,
+      "total_value": 96.6,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 11,
+      "description": "INTEGRATED CIRCUIT (OTHER) MODEL: TCK106AG,LF(S",
+      "part_number": "TCK106AG,LF(S",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 0,
+      "uom": "PCS",
+      "unit_value": 0.0697,
+      "total_value": 348.5,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 12,
+      "description": "INTEGRATED CIRCUIT (OTHER) MODEL: 74VHC9541FT(BJ)",
+      "part_number": "74VHC9541FT(BJ)",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 0,
+      "uom": "PCS",
+      "unit_value": 0.0757,
+      "total_value": 757,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 13,
+      "description": "INTEGRATED CIRCUIT (OTHER) MODEL: 74VHCT244AFT(BJ)",
+      "part_number": "74VHCT244AFT(BJ)",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 0,
+      "uom": "PCS",
+      "unit_value": 0.068,
+      "total_value": 0,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 14,
+      "description": "INTEGRATED CIRCUIT (OTHER) MODEL: TC7SH08FU(TE85L, JF",
+      "part_number": "TC7SH08FU(TE85L, JF",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 0,
+      "uom": "PCS",
+      "unit_value": 0.0159,
+      "total_value": 47.7,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 15,
+      "description": "INTEGRATED CIRCUIT (OTHER) MODEL: TC7USB40MU, LF(S2E",
+      "part_number": "TC7USB40MU, LF(S2E",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 0,
+      "uom": "PCS",
+      "unit_value": 0.116,
+      "total_value": 0,
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "item_no": 16,
+      "description": "INTEGRATED CIRCUIT (OTHER) MODEL: 74LCX541FT(AJ)",
+      "part_number": "74LCX541FT(AJ)",
+      "hs_code": "MISSING / NOT CONFIRMED",
+      "coo": "JAPAN",
+      "quantity": 0,
+      "uom": "PCS",
+      "unit_value": 0.0505,
+      "total_value": 0,
+      "status": "confirmed",
+      "confidence": "high"
+    }
+  ],
+  "_review": {
+    "blank_or_missing_fields": [
+      "hs_code",
+      "permit_type",
+      "requestor",
+      "declarant",
+      "freight",
+      "insurance"
+    ],
+    "conflicts": [],
+    "calculation_checks": [
+      {
+        "check": "Sum of line items vs Invoice Total",
+        "result": "696.00 + 2383.50 + 2631.75 + 1475.50 + 384.50 + 8514.00 + 217.75 + 595.20 + 429.30 + 96.60 + 348.50 + 757.00 + 2380.00 + 47.70 + 3132.00 + 5050.00 = 29,139.30, matches invoice total exactly."
+      }
+    ],
+    "unresolved_classification_issues": [
+      "HS codes are missing from the source documents and have been left blank per instructions."
+    ],
+    "document_quality_issues": [],
+    "human_verification_required": true,
+    "note": "Extraction and consistency review only; not legal or regulatory validation."
+  }
+}

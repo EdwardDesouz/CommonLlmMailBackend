@@ -2,6 +2,7 @@ require("dotenv").config();
 
 const axios = require("axios");
 console.log("[startup] N8N_WEBHOOK_URL =", process.env.N8N_WEBHOOK_URL);
+console.log("[startup] HS_MATCH_URL =", process.env.HS_MATCH_URL);
 
 axios.interceptors.request.use((c) => {
   console.log(`[axios] -> ${c.method?.toUpperCase()} ${c.url}`);
@@ -126,11 +127,12 @@ app.get("/api/email/:id/attachments", (req, res) => {
     type: getFileType(att.filename, att.contentType),
     size: att.content?.length || 0,
     // url: `http://localhost:${process.env.PORT || 4000}/api/email/${req.params.id}/attachments/${i}`,
-    url: `http://192.168.1.40:${process.env.PORT || 4000}/api/email/${req.params.id}/attachments/${i}`,
+    url: `${req.protocol}://${req.get("host")}/api/email/${req.params.id}/attachments/${i}`,
   }));
 
   res.json(attachments);
 });
+
 
 app.get("/api/email/:id/attachments/:attId", (req, res) => {
   const email = db.getEmailById(req.params.id);
@@ -139,14 +141,29 @@ app.get("/api/email/:id/attachments/:attId", (req, res) => {
   const att = (email.attachments || [])[Number(req.params.attId)];
   if (!att) return res.status(404).send("Not found");
 
-  res.set("Content-Type", att.contentType || "application/octet-stream");
+  const name = Buffer.from(att.filename || "file").toString();
+
+  // English-only copy of the name (safe for the header)
+  const fallback = name.replace(/[^\x20-\x7E]|["\\]/g, "_");
+
+  // Real name, including Japanese/Chinese, encoded
+  const encoded = encodeURIComponent(name).replace(
+    /['()*]/g,
+    (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase(),
+  );
+
+  const isPdf = getFileType(att.filename, att.contentType) === "pdf";
+
+  res.set(
+    "Content-Type",
+    isPdf ? "application/pdf" : att.contentType || "application/octet-stream",
+  );
   res.set(
     "Content-Disposition",
-    `inline; filename="${att.filename || "file"}"`,
+    `inline; filename="${fallback}"; filename*=UTF-8''${encoded}`,
   );
   res.send(att.content);
 });
-
 // Lightweight status check: the UI can poll this while n8n is still working.
 app.get("/api/email/:id/n8n-result", (req, res) => {
   const email = db.getEmailById(req.params.id);
@@ -171,31 +188,17 @@ app.post("/api/email/:id/notify-n8n", async (req, res) => {
     return res.json({ n8n_response: email.n8n_response, cached: true });
   }
 
+  // browser cancelled or closed before we answered: stop the n8n call
+  const controller = new AbortController();
+  res.on("close", () => {
+    if (!res.writableEnded) controller.abort();
+  });
+
   try {
-    const data = await processEmail(email.id, { force });
-
-    // ===== NEW LOGGING (replaces the old console.log + console.dir) =====
-    const first = Array.isArray(data) ? data[0] : data;
-
-    console.log(`\n===== [n8n] response for email ${email.id} =====`);
-    console.log("type:", typeof data, Array.isArray(data) ? "(array)" : "");
-    console.log("top-level keys:", Object.keys(first || {}));
-    console.log("has shipment/parties/invoice:", {
-      shipment: !!first?.shipment,
-      parties: !!first?.parties,
-      invoice: !!first?.invoice,
-    });
-    console.log(JSON.stringify(data, null, 2));
-    console.log("===== end n8n response =====\n");
-
-    require("fs").writeFileSync(
-      `n8n-response-${email.id}.json`,
-      typeof data === "string" ? data : JSON.stringify(data, null, 2),
-    );
-    // ===== END NEW LOGGING =====
-
+    const data = await processEmail(email.id, { force, signal: controller.signal });
     res.json({ n8n_response: data, cached: false });
   } catch (err) {
+    if (axios.isCancel(err)) return;   // client is gone, nothing to send back
     if (err.code === "NO_PDF") {
       return res
         .status(400)
